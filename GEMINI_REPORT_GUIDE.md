@@ -1,0 +1,221 @@
+# Gemini AI Report Generator Guide
+
+## Overview
+
+The Gemini Report Generator uses Google's Gemini AI to analyze your stock prediction results and generate comprehensive, AI-powered insights. It analyzes model performance data, feature importance, lag detection results, and visualizations to provide actionable recommendations.
+
+## Setup
+
+### 1. Install Dependencies
+
+```bash
+pip install google-generativeai Pillow
+```
+
+Or install all requirements:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Get Gemini API Key
+
+1. Visit: https://makersuite.google.com/app/apikey
+2. Sign in with your Google account
+3. Click "Create API Key"
+4. Copy your API key
+
+### 3. Set API Key
+
+**Option 1: Environment Variable (Recommended)**
+
+Windows (PowerShell):
+```powershell
+$env:GEMINI_API_KEY="your_api_key_here"
+```
+
+Windows (Command Prompt):
+```cmd
+set GEMINI_API_KEY=your_api_key_here
+```
+
+Linux/Mac:
+```bash
+export GEMINI_API_KEY=your_api_key_here
+```
+
+**Option 2: Pass Directly in Code**
+
+```python
+from gemini_report_generator import GeminiReportGenerator
+generator = GeminiReportGenerator(results, api_key="your_api_key_here")
+```
+
+## Usage
+
+### Basic Usage
+
+1. **Run the analysis pipeline first:**
+   ```bash
+   python main.py
+   ```
+
+2. **Generate AI-powered report:**
+   ```bash
+   python gemini_report_generator.py
+   ```
+
+### Integration with Main Pipeline
+
+You can also integrate it into your code:
+
+```python
+import joblib
+from gemini_report_generator import GeminiReportGenerator
+
+# Load results
+results = joblib.load('outputs/results.pkl')
+
+# Generate report
+generator = GeminiReportGenerator(results)
+report_path = generator.generate_comprehensive_report()
+```
+
+### Using with Standard Report Generator
+
+The standard report generator now includes a method to generate Gemini reports:
+
+```python
+from report_generator import ReportGenerator
+import joblib
+
+results = joblib.load('outputs/results.pkl')
+generator = ReportGenerator(results)
+
+# Generate standard report
+generator.generate_report()
+
+# Generate AI-powered report
+generator.generate_gemini_report()
+```
+
+## What the Gemini Report Includes
+
+For each stock, the report provides:
+
+1. **Executive Summary**: Key findings and overall assessment
+2. **Model Comparison Analysis**: Which model performs best and why
+3. **Feature Importance Insights**: What technical indicators are most predictive
+4. **Lag Detection Assessment**: Whether models show memorization issues
+5. **Confidence Analysis**: When models are most/least reliable
+6. **Risk Assessment**: Main risks and limitations
+7. **Actionable Recommendations**: Specific, practical recommendations
+8. **Market Context**: How findings relate to market prediction challenges
+
+Plus an **Overall Analysis** section comparing patterns across all stocks.
+
+## Output
+
+The report is saved to:
+```
+outputs/reports/gemini_analysis_report_YYYYMMDD_HHMMSS.txt
+```
+
+## Features
+
+- **Visual Analysis**: Analyzes visualization images (model comparison, lag analysis, feature importance)
+- **Structured Data Analysis**: Processes metrics, feature importance, lag detection results
+- **Context-Aware Insights**: Provides recommendations based on market context
+- **Actionable Recommendations**: Suggests specific trading strategies
+- **Risk Assessment**: Identifies limitations and risks
+
+## Model Options
+
+You can choose between different Gemini models in `config.py`:
+
+- `gemini-1.5-pro`: Better quality, more comprehensive analysis (recommended)
+- `gemini-1.5-flash`: Faster responses, lower cost
+
+## Troubleshooting
+
+### Error: "Gemini API key required"
+
+**Solution**: Make sure you've set the `GEMINI_API_KEY` environment variable or passed it as a parameter.
+
+### Error: "google-generativeai not installed"
+
+**Solution**: Install the package:
+```bash
+pip install google-generativeai
+```
+
+### Error: API quota exceeded
+
+**Solution**: 
+- Check your API quota at https://makersuite.google.com/app/apikey
+- Use `gemini-1.5-flash` for lower cost
+- Reduce the number of stocks analyzed
+
+### Error: Network/timeout issues
+
+**Solution**: 
+- Check your internet connection
+- The API may be temporarily unavailable, try again later
+- For large analyses, process stocks one at a time
+
+## Cost Considerations
+
+- Gemini API has free tier with limits
+- Each stock analysis uses API tokens (data + images)
+- `gemini-1.5-flash` is cheaper than `gemini-1.5-pro`
+- Check current pricing: https://ai.google.dev/pricing
+
+## Tips
+
+1. **Process stocks individually** if you have many stocks to reduce token usage
+2. **Use gemini-1.5-flash** for faster/cheaper reports during development
+3. **Review the generated report** and refine prompts if needed
+4. **Combine with standard report** for comprehensive analysis
+
+## Example Output Structure
+
+```
+================================================================================
+ENSEMBLE PREDICTION SYSTEM WITH EXPLAINABILITY
+AI-Powered Analysis Report (Generated by Google Gemini)
+Generated: 2025-11-07 20:30:00
+================================================================================
+
+================================================================================
+STOCK: AAPL
+================================================================================
+
+[AI-generated insights for AAPL including:
+ - Executive Summary
+ - Model Comparison Analysis
+ - Feature Importance Insights
+ - Lag Detection Assessment
+ - Confidence Analysis
+ - Risk Assessment
+ - Actionable Recommendations
+ - Market Context]
+
+[... Similar sections for other stocks ...]
+
+================================================================================
+OVERALL ANALYSIS & RECOMMENDATIONS
+================================================================================
+
+[Cross-stock patterns, model generalization, key takeaways, best practices,
+and future improvements]
+```
+
+## Support
+
+For issues or questions:
+1. Check the error message for specific guidance
+2. Verify your API key is valid
+3. Check your internet connection
+4. Review the Gemini API documentation: https://ai.google.dev/docs
+
+
